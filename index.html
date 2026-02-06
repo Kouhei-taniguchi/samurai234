@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>飲食店 売上・手残りシミュレーター</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>飲食店 売上・手残りシミュレーター</h1>
+      <p class="subtitle">売上高を入力すると予算給与と税引後手残りを計算します</p>
+    </header>
+
+    <main class="main">
+      <section class="input-section card">
+        <h2>売上高の入力</h2>
+        <div class="input-group">
+          <label for="sales">月間売上高（円）</label>
+          <input type="text" id="sales" inputmode="numeric" autocomplete="off" placeholder="例: 2,000,000" value="">
+        </div>
+        <div class="input-group">
+          <label for="discretionary">カード決済予算額（円）</label>
+          <input type="text" id="discretionary" inputmode="numeric" autocomplete="off" placeholder="例: 50,000" value="">
+        </div>
+        <button type="button" id="calcBtn" class="btn-calc">計算する</button>
+      </section>
+
+      <section class="result-section card">
+        <h2>計算結果</h2>
+        <div id="resultArea" class="result-area" aria-live="polite">
+          <p class="result-placeholder" id="placeholder">売上高を入力して「計算する」を押してください。</p>
+          <div id="resultContent" class="result-content" hidden>
+            <div class="result-block highlight">
+              <h3>予算給与（人件費）</h3>
+              <p class="amount" id="laborBudget">—</p>
+              <p class="detail" id="laborDetail">固定 383,000円 ＋ アルバイト代</p>
+            </div>
+            <div class="result-block">
+              <h3>税引後・投資・借入返済差引後の手残り</h3>
+              <p class="amount" id="netRemaining">—</p>
+              <p class="detail" id="netRemainingDetail">税引後利益 − 投資 20,000円 − 借入返済 140,000円</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="breakdown-section card">
+        <h2>内訳（参考）</h2>
+        <div id="breakdownArea" class="breakdown-area" hidden>
+          <table class="breakdown-table">
+            <tbody id="breakdownBody">
+              <!-- app.js で生成 -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>仕入35% / 人件費25%（固定383,000円＋アルバイト）/ 家賃130,000円 / その他130,000円 / 法人税30% / 投資20,000円 / 借入返済140,000円</p>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
